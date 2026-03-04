@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Queen Ma Luxury · 品牌招商合作</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Sans+SC:wght@300;400;700&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+
+/* ═══════════════════════════════════════
+   PRESET: luxury-dark (gold on black)
+   ═══════════════════════════════════════ */
+:root {
+  --bg-primary:    #080808;
+  --bg-secondary:  #111111;
+  --bg-card:       #181818;
+  --accent:        #c9a84c;
+  --accent-light:  #e8c97a;
+  --accent-dim:    #8a6e30;
+  --accent-glow:   rgba(201,168,76,0.12);
+  --text-primary:  #f0ebe0;
+  --text-secondary:#a89870;
+  --text-muted:    #504535;
+  --border:        rgba(201,168,76,0.18);
+  --border-strong: rgba(201,168,76,0.4);
+  --font-display:  'Noto Serif SC', Georgia, serif;
+  --font-body:     'Noto Sans SC', Arial, sans-serif;
+  --font-en:       'Cormorant Garamond', Georgia, serif;
+  --slide-w:       1920px;
+  --slide-h:       1080px;
+}
+
+/* ═══════════════════════════════════════
+   BASE RESET & LAYOUT
+   ═══════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: #000;
+  font-family: var(--font-body);
+  color: var(--text-primary);
+}
+
+#slideshow {
+  position: relative;
+  width: 100vw; height: 100vh;
+  overflow: hidden;
+}
+
+#scale-wrap {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform-origin: center center;
+  width: var(--slide-w);
+  height: var(--slide-h);
+}
+
+.slide {
+  position: absolute;
+  top: 0; left: 0;
+  width: var(--slide-w); height: var(--slide-h);
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.65s ease;
+  background: var(--bg-primary);
+}
+.slide.active { opacity: 1; pointer-events: auto; }
+
+/* ═══════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(50px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeRight {
+  from { opacity: 0; transform: translateX(-50px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.88); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes lineGrow {
+  from { width: 0; }
+  to   { width: 80px; }
+}
+@keyframes shimmer {
+  0%   { background-position: -300% center; }
+  100% { background-position:  300% center; }
+}
+@keyframes glowPulse {
+  0%,100% { opacity: 0.5; }
+  50%      { opacity: 1; }
+}
+
+.slide.active .au { animation: fadeUp    0.75s cubic-bezier(0.22,1,0.36,1) both; }
+.slide.active .ar { animation: fadeRight 0.75s cubic-bezier(0.22,1,0.36,1) both; }
+.slide.active .ai { animation: fadeIn    0.8s  ease both; }
+.slide.active .as { animation: scaleIn   0.65s cubic-bezier(0.22,1,0.36,1) both; }
+
+/* ═══════════════════════════════════════
+   TYPOGRAPHY
+   ═══════════════════════════════════════ */
+.t-display  { font-family: var(--font-display); font-size: 88px; line-height: 1.1; font-weight: 600; }
+.t-hero     { font-family: var(--font-en);      font-size: 80px; line-height: 1.1; font-weight: 300; font-style: italic; }
+.t-title    { font-family: var(--font-display); font-size: 54px; line-height: 1.2; font-weight: 600; }
+.t-section  { font-family: var(--font-en);      font-size: 60px; line-height: 1.2; font-weight: 300; }
+.t-sub      { font-size: 34px; line-height: 1.45; font-weight: 300; color: var(--text-secondary); }
+.t-body     { font-size: 28px; line-height: 1.65; font-weight: 400; }
+.t-small    { font-size: 22px; line-height: 1.55; color: var(--text-muted); }
+.t-label    { font-family: var(--font-en); font-size: 16px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); }
+
+/* ═══════════════════════════════════════
+   SHARED COMPONENTS
+   ═══════════════════════════════════════ */
+.gold-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+.accent-bar {
+  width: 80px; height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  margin: 28px 0;
+}
+.accent-bar.center { margin-left: auto; margin-right: auto; }
+.accent-bar.shimmer {
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 40%, var(--accent) 60%, var(--accent) 100%);
+  background-size: 300% auto;
+  animation: shimmer 4s linear infinite;
+}
+
+.corner-mark {
+  position: absolute;
+  top: 44px; right: 70px;
+  font-family: var(--font-en);
+  font-size: 14px;
+  letter-spacing: 0.25em;
+  color: var(--text-muted);
+}
+.corner-logo {
+  position: absolute;
+  top: 44px; left: 70px;
+  font-family: var(--font-en);
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  color: var(--accent-dim);
+  font-style: italic;
+}
+.slide-num-badge {
+  position: absolute;
+  bottom: 50px; right: 70px;
+  font-family: var(--font-en);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+}
+
+/* Bullet list */
+.blist { list-style: none; display: flex; flex-direction: column; gap: 30px; }
+.blist li { display: flex; align-items: flex-start; gap: 22px; font-size: 28px; line-height: 1.6; }
+.bdot {
+  flex-shrink: 0;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-top: 13px;
+}
+
+/* Cards */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 48px 44px;
+}
+.card.highlight { border-color: var(--accent); background: rgba(201,168,76,0.06); }
+
+/* ═══════════════════════════════════════
+   SLIDE 1 — COVER
+   ═══════════════════════════════════════ */
+#s1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+#s1::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(201,168,76,0.09) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 30% at 50% 80%, rgba(201,168,76,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+.cover-ornament {
+  font-family: var(--font-en);
+  font-size: 200px;
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(201,168,76,0.04);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+  letter-spacing: -0.02em;
+}
+
+/* ═══════════════════════════════════════
+   SLIDE 2 — BRAND INTRO
+   ═══════════════════════════════════════ */
+#s2 {
+  display: grid;
+  grid-template-columns: 520px 1fr;
+}
+#s2 .left-panel {
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 100px 70px;
+  position: relative;
+}
+#s2 .right-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 100px 80px;
+}
+
+/* ═══════════════════════════════════════
+   SLIDE 3 — BUSINESS MODEL
+   ═══════════════════════════════════════ */
+#s3 {
+  display: grid;
+  grid-template-rows: 160px 1fr;
+}
+#s3 .hdr {
+  display: flex; align-items: center;
+  padding: 0 100px;
+  border-bottom: 1px solid var(--border);
+}
+#s3 .body {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 50px;
+  padding: 70px 100px;
+  align-items: start;
+}
+.pillar-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 52px 44px;
+  position: relative;
+  overflow: hidden;
+}
+.pillar-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+}
+.pillar-num {
+  font-family: var(--font-en);
+  font-size: 72px;
+  font-weight: 300;
+  color: rgba(201,168,76,0.12);
+  line-height: 1;
+  position: absolute;
+  top: 24px; right: 36px;
+}
+
+/* ═══════════════════════════════════════
+   SLIDE 4 — BRAND MATRIX
+   ═══════════════════════════════════════ */
+#s4 {
+  display: grid;
+  grid-template-rows: 160px 1fr;
+}
+#s4 .hdr {
+  display: flex; align-items: center;
+  padding: 0 100px;
+  border-bottom: 1px solid var(--border);
+}
+#s4 .body {
+  display: flex;
+  align-items: center;
+  padding: 70px 100px;
+  gap: 60px;
+}
+.brand-tag {
+  display: inline-block;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 18px 36px;
+  font-family: var(--font-en);
+  font-size: 28px;
+  letter-spacing: 0.18em;
+  color: var(--accent-light);
+  background: rgba(201,168,76,0.04);
+  white-space: nowrap;
+}
+.brand-tags { display: flex; flex-wrap: wrap; gap: 20px; }
+.service-cols { display: flex; gap: 48px; flex-wrap: wrap; }
+.svc-col { flex: 1; min-width: 280px; }
+
+/* ═══════════════════════════════════════
+   SLIDE 5 — INVESTMENT OVERVIEW
+   ═══════════════════════════════════════ */
+#s5 {
+  display: grid;
+  grid-template-rows: 160px 1fr;
+}
+#s5 .hdr {
+  display: flex; align-items: center;
+  padding: 0 100px;
+  border-bottom: 1px solid var(--border);
+}
+#s5 .body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  padding: 70px 100px;
+  align-items: start;
+}
+.invest-big {
+  font-family: var(--font-en);
+  font-size: 110px;
+  font-weight: 300;
+  color: var(--accent);
+  line-height: 1;
+}
+.invest-unit { font-size: 40px; color: var(--accent-light); font-family: var(--font-en); }
+
+/* ═══════════════════════════════════════
+   SLIDE 6 — CAPITAL PROTECTION
+   ═══════════════════════════════════════ */
+#s6 {
+  display: grid;
+  grid-template-rows: 160px 1fr;
+}
+#s6 .hdr {
+  display: flex; align-items: center;
+  padding: 0 100px;
+  border-bottom: 1px solid var(--border);
+}
+#s6 .body {
+  display: flex;
+  align-items: center;
+  padding: 70px 100px;
+  gap: 80px;
+}
+.protect-ring {
+  flex-shrink: 0;
+  width: 460px; height: 460px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 0 60px rgba(201,168,76,0.08) inset;
+}
+.protect-ring::before {
+  content: '';
+  position: absolute; inset: 16px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+}
+.pct-label {
+  font-family: var(--font-en);
+  font-size: 16px;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-top: 16px;
+}
+
+/* ═══════════════════════════════════════
+   SLIDE 7 — SOCIAL MEDIA PARTNER
+   ═══════════════════════════════════════ */
+#s7 {
+  display: grid;
+  grid-template-columns: 1fr 560px;
+}
+#s7 .left {
+  display: flex; flex-direction: column;
+  justify-content: center;
+  padding: 100px 80px;
+}
+#s7 .right {
+  background: var(--bg-secondary);
+  border-left: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  justify-content: center;
+  padding: 80px 60px;
+}
+.req-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 26px;
+  line-height: 1.5;
+}
+.req-item:last-child { border-bottom: none; }
+.req-icon {
+  flex-shrink: 0;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  color: var(--accent);
+  font-family: var(--font-en);
+}
+
+/* ═══════════════════════════════════════
+   SLIDE 8 — CLOSING
+   ═══════════════════════════════════════ */
+#s8 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--bg-secondary);
+}
+#s8::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 65% 55% at 50% 50%, rgba(201,168,76,0.08) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════
+   PROGRESS & COUNTER
+   ═══════════════════════════════════════ */
+#progress-bar {
+  position: fixed;
+  bottom: 0; left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-dim), var(--accent), var(--accent-light));
+  transition: width 0.4s ease;
+  z-index: 999;
+}
+#slide-counter {
+  position: fixed;
+  bottom: 22px; right: 44px;
+  font-family: var(--font-en);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: rgba(201,168,76,0.3);
+  z-index: 999;
+}
+
+</style>
+</head>
+<body>
+
+<div id="slideshow">
+<div id="scale-wrap">
+
+<!-- ══════════════════════════════════════════
+     SLIDE 1 — COVER
+     ══════════════════════════════════════════ -->
+<section class="slide active" id="s1" data-slide="1">
+  <div class="cover-ornament">QML</div>
+  <div class="corner-mark">IRVINE, CALIFORNIA · USA</div>
+
+  <div class="t-label au" style="letter-spacing:0.35em;">LUXURY RESALE · INVESTMENT PARTNERSHIP</div>
+  <div class="accent-bar shimmer center au" style="animation-delay:.08s; margin:36px auto;"></div>
+
+  <h1 class="t-display au" style="animation-delay:.12s; letter-spacing:.02em;">Queen Ma Luxury</h1>
+  <p class="t-hero au" style="animation-delay:.2s; color:var(--accent); margin-top:16px;">
+    品牌招商合作说明
+  </p>
+  <p class="t-sub au" style="animation-delay:.28s; margin-top:36px; max-width:900px;">
+    高端二手奢侈品平台 · 投资合作邀请
+  </p>
+
+  <div class="au" style="animation-delay:.36s; margin-top:80px; display:flex; gap:60px; align-items:center;">
+    <div style="text-align:center;">
+      <div style="font-family:var(--font-en);font-size:48px;font-weight:300;color:var(--accent);">2025</div>
+      <div class="t-small" style="margin-top:4px; letter-spacing:.1em;">INVESTMENT ROUND</div>
+    </div>
+    <div style="width:1px; height:60px; background:var(--border);"></div>
+    <div style="text-align:center;">
+      <div style="font-family:var(--font-en);font-size:32px;font-weight:300;color:var(--text-secondary); letter-spacing:.15em;">HERMÈS · CHANEL · LV</div>
+      <div class="t-small" style="margin-top:4px; letter-spacing:.08em;">及更多顶级品牌</div>
+    </div>
+    <div style="width:1px; height:60px; background:var(--border);"></div>
+    <div style="text-align:center;">
+      <div style="font-family:var(--font-en);font-size:32px;font-weight:300;color:var(--text-secondary);">CONSIGNMENT</div>
+      <div class="t-small" style="margin-top:4px; letter-spacing:.08em;">买卖 · 寄售 · 鉴定</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SLIDE 2 — BRAND STORY
+     ══════════════════════════════════════════ -->
+<section class="slide" id="s2" data-slide="2">
+  <div class="left-panel">
+    <div class="corner-logo">Queen Ma Luxury</div>
+    <div class="t-label ar">关于我们</div>
+    <div class="accent-bar ar" style="animation-delay:.1s;"></div>
+    <h2 class="t-title ar" style="animation-delay:.15s; margin-top:8px;">品牌介绍</h2>
+    <p class="t-sub ar" style="animation-delay:.22s; margin-top:36px; font-size:26px;">
+      ABOUT<br>QUEEN MA LUXURY
+    </p>
+    <div class="gold-line" style="margin-top:auto; position:absolute; bottom:0; left:0; right:0;"></div>
+  </div>
+  <div class="right-panel">
+    <div class="t-label au" style="margin-bottom:20px;">OUR STORY</div>
+    <p class="t-body au" style="animation-delay:.08s; color:var(--text-secondary); margin-bottom:48px;">
+      Queen Ma Luxury 位于美国加州尔湾，是一家专注于高端二手奢侈品的精品店，
+      专业从事 Hermès、Chanel、Louis Vuitton 等顶级品牌的<strong style="color:var(--text-primary);">买卖与寄售</strong>。
+    </p>
+    <ul class="blist">
+      <li class="au" style="animation-delay:.14s;">
+        <span class="bdot"></span>
+        <span><strong style="color:var(--accent);">正品保障</strong>——严格鉴定，每件商品均经过专业验真</span>
+      </li>
+      <li class="au" style="animation-delay:.2s;">
+        <span class="bdot"></span>
+        <span><strong style="color:var(--accent);">精准客群</strong>——服务加州本地及全球华人奢侈品消费群体</span>
+      </li>
+      <li class="au" style="animation-delay:.26s;">
+        <span class="bdot"></span>
+        <span><strong style="color:var(--accent);">快速增长</strong>——业务持续扩展，社交媒体影响力不断提升</span>
+      </li>
+      <li class="au" style="animation-delay:.32s;">
+        <span class="bdot"></span>
+        <span><strong style="color:var(--accent);">全球供应链</strong>——横跨中美两地，货源丰富，流转高效</span>
+      </li>
+    </ul>
+    <div class="slide-num-badge">02 / 08</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SLIDE 3 — BUSINESS MODEL
+     ══════════════════════════════════════════ -->
+<section class="slide" id="s3" data-slide="3">
+  <div class="corner-logo">Queen Ma Luxury</div>
+  <div class="hdr">
+    <div>
+      <div class="t-label">BUSINESS MODEL</div>
+      <h2 class="t-title" style="margin-top:8px;">三大核心业务</h2>
+    </div>
+  </div>
+  <div class="body">
+
+    <div class="pillar-card au" style="animation-delay:0s;">
+      <div class="pillar-num">01</div>
+      <div class="t-label" style="margin-bottom:20px;">TRADING</div>
+      <h3 style="font-family:var(--font-display);font-size:36px;font-weight:600;margin-bottom:24px;">奢侈品买卖</h3>
+      <p class="t-body" style="color:var(--text-secondary); font-size:26px;">
+        专业收购与零售顶级品牌二手商品，涵盖手袋、腕表、珠宝、配饰等品类，
+        提供具有竞争力的估价与透明交易流程。
+      </p>
+    </div>
+
+    <div class="pillar-card au" style="animation-delay:.12s;">
+      <div class="pillar-num">02</div>
+      <div class="t-label" style="margin-bottom:20px;">SOCIAL MEDIA</div>
+      <h3 style="font-family:var(--font-display);font-size:36px;font-weight:600;margin-bottom:24px;">社交媒体运营</h3>
+      <p class="t-body" style="color:var(--text-secondary); font-size:26px;">
+        持续打造品牌内容矩阵，在 Instagram、小红书、微信等平台积累忠实受众，
+        将流量直接转化为销售与品牌溢价。
+      </p>
+    </div>
+
+    <div class="pillar-card au" style="animation-delay:.24s;">
+      <div class="pillar-num">03</div>
+      <div class="t-label" style="margin-bottom:20px;">SUPPLY CHAIN</div>
+      <h3 style="font-family:var(--font-display);font-size:36px;font-weight:600;margin-bottom:24px;">全球供应链</h3>
+      <p class="t-body" style="color:var(--text-secondary); font-size:26px;">
+        整合中美两地货源与买家资源，构建高效的跨境流通体系，
+        实现更快的库存周转与更广的市场覆盖。
+      </p>
+    </div>
+
+  </div>
+  <div class="slide-num-badge">03 / 08</div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SLIDE 4 — BRAND MATRIX
+     ══════════════════════════════════════════ -->
+<section class="slide" id="s4" data-slide="4">
+  <div class="corner-logo">Queen Ma Luxury</div>
+  <div class="hdr">
+    <div>
+      <div class="t-label">PORTFOLIO</div>
+      <h2 class="t-title" style="margin-top:8px;">品牌矩阵 · 服务范畴</h2>
+    </div>
+  </div>
+  <div class="body" style="flex-direction:column; gap:60px;">
+
+    <div>
+      <div class="t-label au" style="margin-bottom:24px;">BRANDS WE CARRY</div>
+      <div class="brand-tags">
+        <span class="brand-tag au" style="animation-delay:.04s;">HERMÈS</span>
+        <span class="brand-tag au" style="animation-delay:.08s;">CHANEL</span>
+        <span class="brand-tag au" style="animation-delay:.12s;">LOUIS VUITTON</span>
+        <span class="brand-tag au" style="animation-delay:.16s;">GUCCI</span>
+        <span class="brand-tag au" style="animation-delay:.20s;">DIOR</span>
+        <span class="brand-tag au" style="animation-delay:.24s;">PRADA</span>
+        <span class="brand-tag au" style="animation-delay:.28s;">BOTTEGA VENETA</span>
+        <span class="brand-tag au" style="animation-delay:.32s;">CARTIER</span>
+        <span class="brand-tag au" style="animation-delay:.36s;">VAN CLEEF</span>
+        <span class="brand-tag au" style="animation-delay:.40s;">ROLEX</span>
+        <span class="brand-tag au" style="animation-delay:.44s;">+ MORE</span>
+      </div>
+    </div>
+
+    <div class="gold-line ai" style="animation-delay:.3s;"></div>
+
+    <div class="service-cols">
+      <div class="svc-col au" style="animation-delay:.36s;">
+        <div class="t-label" style="margin-bottom:16px;">BUY · 收购</div>
+        <p class="t-body" style="color:var(--text-secondary);font-size:26px;">
+          为客户提供公平估价，<br>专业、迅速地完成收购流程。
+        </p>
+      </div>
+      <div class="svc-col au" style="animation-delay:.42s;">
+        <div class="t-label" style="margin-bottom:16px;">SELL · 零售</div>
+        <p class="t-body" style="color:var(--text-secondary);font-size:26px;">
+          精选商品上架，<br>覆盖线下门店及多个线上渠道。
+        </p>
+      </div>
+      <div class="svc-col au" style="animation-delay:.48s;">
+        <div class="t-label" style="margin-bottom:16px;">CONSIGN · 寄售</div>
+        <p class="t-body" style="color:var(--text-secondary);font-size:26px;">
+          代客寄售，按成交价<br>分成，无须提前套现。
+        </p>
+      </div>
+      <div class="svc-col au" style="animation-delay:.54s;">
+        <div class="t-label" style="margin-bottom:16px;">AUTHENTICATE · 鉴定</div>
+        <p class="t-body" style="color:var(--text-secondary);font-size:26px;">
+          专业验真，<br>为每件商品提供正品背书。
+        </p>
+      </div>
+    </div>
+
+  </div>
+  <div class="slide-num-badge">04 / 08</div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SLIDE 5 — INVESTMENT OVERVIEW
+     ══════════════════════════════════════════ -->
+<section class="slide" id="s5" data-slide="5">
+  <div class="corner-logo">Queen Ma Luxury</div>
+  <div class="hdr">
+    <div>
+      <div class="t-label">INVESTMENT</div>
+      <h2 class="t-title" style="margin-top:8px;">投资基本条件</h2>
+    </div>
+  </div>
+  <div class="body">
+
+    <!-- Left: key number -->
+    <div class="au" style="display:flex; flex-direction:column; justify-content:center;">
+      <div class="t-label" style="margin-bottom:20px;">MINIMUM INVESTMENT</div>
+      <div class="invest-big">$500<span class="invest-unit">K</span></div>
+      <div style="margin-top:12px; font-size:24px; color:var(--text-muted); font-family:var(--font-en); letter-spacing:.1em;">USD · 起投金额</div>
+      <div class="accent-bar" style="margin-top:40px;"></div>
+      <ul class="blist" style="margin-top:12px;">
+        <li class="au" style="animation-delay:.1s;">
+          <span class="bdot"></span>
+          <span style="font-size:26px;">每年按实际经营业绩<strong style="color:var(--accent);">利润分红</strong></span>
+        </li>
+        <li class="au" style="animation-delay:.18s;">
+          <span class="bdot"></span>
+          <span style="font-size:26px;">投资人可查阅账目及<strong style="color:var(--accent);">每月销售数据</strong></span>
+        </li>
+        <li class="au" style="animation-delay:.26s;">
+          <span class="bdot"></span>
+          <span style="font-size:26px;">投资人<strong style="color:var(--accent);">不参与</strong>日常经营决策，轻松持股</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Right: detail cards -->
+    <div style="display:flex; flex-direction:column; gap:36px; justify-content:center;">
+      <div class="card highlight as" style="animation-delay:.14s;">
+        <div class="t-label" style="margin-bottom:16px;">CAPITAL GUARANTEE</div>
+        <div style="display:flex; align-items:baseline; gap:16px;">
+          <span style="font-family:var(--font-en);font-size:80px;font-weight:300;color:var(--accent);line-height:1;">$450<span style="font-size:36px;">K</span></span>
+          <span style="font-size:22px; color:var(--text-muted);">USD</span>
+        </div>
+        <p style="margin-top:16px; font-size:26px; color:var(--text-secondary); line-height:1.6;">
+          兜底保障金额——如未来退出或经营未达预期，<br>
+          我们承诺投资人可至少收回 <strong style="color:var(--text-primary);">45万美元本金</strong>。
+        </p>
+      </div>
+      <div class="card au" style="animation-delay:.24s;">
+        <div class="t-label" style="margin-bottom:16px;">TRANSPARENCY</div>
+        <p style="font-size:26px; color:var(--text-secondary); line-height:1.7;">
+          · 定期财务报告 &amp; 月度销售数据<br>
+          · 独立账目，随时可查<br>
+          · 经营决策由管理层负责，投资人专注收益
+        </p>
+      </div>
+    </div>
+
+  </div>
+  <div class="slide-num-badge">05 / 08</div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SLIDE 6 — CAPITAL PROTECTION
+     ══════════════════════════════════════════ -->
+<section class="slide" id="s6" data-slide="6">
+  <div class="corner-logo">Queen Ma Luxury</div>
+  <div class="hdr">
+    <div>
+      <div class="t-label">RISK MANAGEMENT</div>
+      <h2 class="t-title" style="margin-top:8px;">资金安全保障机制</h2>
+    </div>
+  </div>
+  <div class="body">
+
+    <!-- Ring visualization -->
+    <div class="protect-ring as" style="animation-delay:.08s;">
+      <div style="font-family:var(--font-en);font-size:90px;font-weight:300;color:var(--accent);line-height:1;">90%</div>
+      <div class="pct-label">本金兜底比例</div>
+      <div style="font-size:22px;color:var(--text-secondary);margin-top:12px;">$450K / $500K</div>
+    </div>
+
+    <!-- Text -->
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+      <div class="t-label au" style="margin-bottom:20px;">HOW WE PROTECT YOUR CAPITAL</div>
+      <h3 class="au" style="animation-delay:.1s; font-family:var(--font-display);font-size:42px;font-weight:600;margin-bottom:36px;">
+        投资 50万，至少保住 45万
+      </h3>
+      <ul class="blist">
+        <li class="au" style="animation-delay:.16s;">
+          <span class="bdot"></span>
+          <span style="font-size:27px;">投资额 $500,000 USD，兜底保障 $450,000 USD</span>
+        </li>
+        <li class="au" style="animation-delay:.22s;">
+          <span class="bdot"></span>
+          <span style="font-size:27px;">退出或经营未达预期时，<strong style="color:var(--accent);">承诺返还兜底金额</strong></span>
+        </li>
+        <li class="au" style="animation-delay:.28s;">
+          <span class="bdot"></span>
+          <span style="font-size:27px;">最大下行风险仅为本金的 <strong style="color:var(--accent);">10%（$50,000）</strong></span>
+        </li>
+        <li class="au" style="animation-delay:.34s;">
+          <span class="bdot"></span>
+          <span style="font-size:27px;">每年享受利润分红，上行收益不设上限</span>
+        </li>
+      </ul>
+      <div class="card au" style="animation-delay:.42s; margin-top:48px; background:rgba(201,168,76,0.04); border-color:var(--accent);">
+        <p style="font-size:24px; color:var(--text-secondary); line-height:1.7; font-style:italic;">
+          "我们将投资人的本金安全置于首位——<br>
+          让您以最小风险，参与优质奢侈品赛道的长期红利。"
+        </p>
+      </div>
+    </div>
+
+  </div>
+  <div class="slide-num-badge">06 / 08</div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SLIDE 7 — SOCIAL MEDIA PARTNER
+     ══════════════════════════════════════════ -->
+<section class="slide" id="s7" data-slide="7">
+  <div class="left">
+    <div class="corner-logo">Queen Ma Luxury</div>
+    <div class="t-label au">SPECIAL OPPORTUNITY</div>
+    <div class="accent-bar au" style="animation-delay:.08s;"></div>
+    <h2 class="t-title au" style="animation-delay:.12s; margin-top:8px; margin-bottom:32px;">
+      社交媒体<br>合伙人计划
+    </h2>
+    <p class="t-body au" style="animation-delay:.18s; color:var(--text-secondary); margin-bottom:44px;">
+      如果你拥有社交媒体影响力，并希望以<strong style="color:var(--text-primary);">出钱 · 出力 · 出时间</strong>的方式
+      深度参与品牌成长，我们特别开放合伙人名额，
+      投资金额可<strong style="color:var(--accent);">灵活协商</strong>。
+    </p>
+    <div class="card highlight au" style="animation-delay:.26s;">
+      <div class="t-label" style="margin-bottom:12px;">FLEXIBLE INVESTMENT</div>
+      <p style="font-size:28px; color:var(--text-primary); line-height:1.6;">
+        投资金额根据参与程度、<br>
+        影响力规模、合作深度<strong style="color:var(--accent);">一对一协商</strong>确定。
+      </p>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="t-label au" style="margin-bottom:28px;">WHAT WE LOOK FOR</div>
+    <div class="req-item au" style="animation-delay:.1s;">
+      <div class="req-icon">①</div>
+      <div>
+        <div style="font-size:27px; font-weight:700; margin-bottom:6px;">社交媒体影响力</div>
+        <div style="font-size:23px; color:var(--text-secondary); line-height:1.5;">在 Instagram、小红书、微信、抖音等<br>平台拥有一定粉丝群体</div>
+      </div>
+    </div>
+    <div class="req-item au" style="animation-delay:.18s;">
+      <div class="req-icon">②</div>
+      <div>
+        <div style="font-size:27px; font-weight:700; margin-bottom:6px;">品牌内容创作</div>
+        <div style="font-size:23px; color:var(--text-secondary); line-height:1.5;">参与 Queen Ma Luxury 的内容制作<br>与日常社媒推广</div>
+      </div>
+    </div>
+    <div class="req-item au" style="animation-delay:.26s;">
+      <div class="req-icon">③</div>
+      <div>
+        <div style="font-size:27px; font-weight:700; margin-bottom:6px;">品牌活动参与</div>
+        <div style="font-size:23px; color:var(--text-secondary); line-height:1.5;">出席品牌线下活动、直播及<br>营销推广活动</div>
+      </div>
+    </div>
+    <div class="req-item au" style="animation-delay:.34s;">
+      <div class="req-icon">④</div>
+      <div>
+        <div style="font-size:27px; font-weight:700; margin-bottom:6px;">长期共建意愿</div>
+        <div style="font-size:23px; color:var(--text-secondary); line-height:1.5;">认同品牌价值观，愿意与<br>Queen Ma Luxury 共同成长</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-num-badge">07 / 08</div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SLIDE 8 — CLOSING / CTA
+     ══════════════════════════════════════════ -->
+<section class="slide" id="s8" data-slide="8">
+  <div class="corner-mark">IRVINE, CALIFORNIA · USA</div>
+
+  <div class="t-label au" style="letter-spacing:.3em;">JOIN US · 共创未来</div>
+  <div class="accent-bar shimmer center au" style="animation-delay:.08s; margin:36px auto;"></div>
+
+  <h2 class="t-hero au" style="animation-delay:.14s; color:var(--accent); font-size:90px;">
+    Together in Luxury.
+  </h2>
+  <p class="t-display au" style="animation-delay:.2s; font-size:64px; margin-top:16px;">
+    合作共赢，共筑高端奢侈品赛道
+  </p>
+
+  <p class="t-sub au" style="animation-delay:.28s; max-width:1000px; margin-top:44px;">
+    我们诚邀志同道合的投资伙伴加入 Queen Ma Luxury，<br>
+    在全球二手奢侈品高速增长的浪潮中，共同分享品牌成长的长期红利。
+  </p>
+
+  <div class="au" style="animation-delay:.36s; margin-top:80px; display:flex; gap:80px; align-items:center; flex-wrap:wrap; justify-content:center;">
+    <div style="text-align:center;">
+      <div class="t-label" style="font-size:13px; margin-bottom:10px;">名额有限</div>
+      <div style="font-family:var(--font-en);font-size:40px;font-weight:300;color:var(--accent);">Limited Spots</div>
+    </div>
+    <div style="width:1px; height:60px; background:var(--border);"></div>
+    <div style="text-align:center;">
+      <div class="t-label" style="font-size:13px; margin-bottom:10px;">CONTACT</div>
+      <div style="font-family:var(--font-en);font-size:32px;font-weight:300;color:var(--text-secondary);">Queen Ma Luxury</div>
+      <div style="font-size:22px; color:var(--text-muted); margin-top:4px;">Irvine, California, USA</div>
+    </div>
+    <div style="width:1px; height:60px; background:var(--border);"></div>
+    <div style="text-align:center;">
+      <div class="t-label" style="font-size:13px; margin-bottom:10px;">INVESTMENT</div>
+      <div style="font-family:var(--font-en);font-size:40px;font-weight:300;color:var(--accent);">$500K+</div>
+      <div style="font-size:22px; color:var(--text-muted); margin-top:4px;">或灵活协商（社媒合伙人）</div>
+    </div>
+  </div>
+
+  <div class="slide-num-badge">08 / 08</div>
+</section>
+
+</div><!-- /scale-wrap -->
+</div><!-- /slideshow -->
+
+<div id="progress-bar"></div>
+<div id="slide-counter"></div>
+
+<script>
+(function () {
+  const slides  = Array.from(document.querySelectorAll('.slide'));
+  const wrap    = document.getElementById('scale-wrap');
+  const bar     = document.getElementById('progress-bar');
+  const counter = document.getElementById('slide-counter');
+  let current   = 0;
+
+  /* ── Scale to viewport ── */
+  function scale() {
+    const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    wrap.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+  window.addEventListener('resize', scale);
+  scale();
+
+  /* ── Go to slide N ── */
+  function goTo(n) {
+    if (n < 0 || n >= slides.length) return;
+    slides[current].classList.remove('active');
+    current = n;
+    const s = slides[current];
+    s.classList.add('active');
+
+    /* re-trigger CSS animations */
+    s.querySelectorAll('.au,.ar,.ai,.as').forEach(el => {
+      el.style.animation = 'none';
+      void el.offsetHeight;
+      el.style.animation = '';
+    });
+
+    bar.style.width = ((current + 1) / slides.length * 100) + '%';
+    counter.textContent = `${current + 1}  /  ${slides.length}`;
+  }
+
+  /* ── Keyboard ── */
+  document.addEventListener('keydown', e => {
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case ' ': goTo(current + 1); e.preventDefault(); break;
+      case 'ArrowLeft':  case 'ArrowUp':             goTo(current - 1); e.preventDefault(); break;
+      case 'Home': goTo(0); break;
+      case 'End':  goTo(slides.length - 1); break;
+    }
+  });
+
+  /* ── Touch swipe ── */
+  let tx = 0;
+  document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend',   e => {
+    const dx = tx - e.changedTouches[0].clientX;
+    if (Math.abs(dx) > 60) goTo(current + (dx > 0 ? 1 : -1));
+  });
+
+  /* ── Click to advance ── */
+  document.getElementById('slideshow').addEventListener('click', () => goTo(current + 1));
+
+  /* ── Init ── */
+  goTo(0);
+})();
+</script>
+</body>
+</html>
